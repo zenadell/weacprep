@@ -76,9 +76,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "BrainDuel — WAEC 2026 Prep" },
       { name: "description", content: "Live exam duels, AI predictions, school rivalries. The most addictive way to crush WAEC 2026." },
       { property: "og:title", content: "BrainDuel — WAEC 2026 Prep" },
-      { property: "og:description", content: "Live exam duels, AI predictions, school rivalries." },
+      { property: "og:description", content: "Live exam duels, AI predictions, school rivalries. The most addictive way to crush WAEC 2026." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "BrainDuel — WAEC 2026 Prep" },
+      { name: "twitter:description", content: "Live exam duels, AI predictions, school rivalries. The most addictive way to crush WAEC 2026." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/7c0f481b-9cc9-412a-9411-49c08f9581ee" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/7c0f481b-9cc9-412a-9411-49c08f9581ee" },
     ],
     links: [
       {
