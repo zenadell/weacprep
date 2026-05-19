@@ -94,6 +94,7 @@ function DuelPage() {
         )}
         {phase === "result" && <Result key="r" myScore={myScore} oppScore={oppScore} onShare={() => navigate({ to: "/" })} />}
       </AnimatePresence>
+      </PageTransition>
     </AppShell>
   );
 }
