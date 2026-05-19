@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Zap, Share2 } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import PageTransition from "@/components/PageTransition";
+import { celebrate } from "@/lib/confetti";
 import swords from "@/assets/swords.png";
 
 export const Route = createFileRoute("/duel")({
@@ -59,6 +61,7 @@ function DuelPage() {
 
   return (
     <AppShell>
+      <PageTransition>
       <div className="flex items-center justify-between px-6 pt-12 pb-4">
         <button
           onClick={() => navigate({ to: "/" })}
@@ -91,6 +94,7 @@ function DuelPage() {
         )}
         {phase === "result" && <Result key="r" myScore={myScore} oppScore={oppScore} onShare={() => navigate({ to: "/" })} />}
       </AnimatePresence>
+      </PageTransition>
     </AppShell>
   );
 }
@@ -233,6 +237,7 @@ function Side({ name, score, gradient, align = "left" }: { name: string; score: 
 
 function Result({ myScore, oppScore, onShare }: { myScore: number; oppScore: number; onShare: () => void }) {
   const won = myScore >= oppScore;
+  useEffect(() => { if (won) celebrate(); }, [won]);
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.92 }}

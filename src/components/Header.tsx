@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { Link } from "@tanstack/react-router";
 import { Bell } from "lucide-react";
 
 export default function Header({ name = "Ayo Bakare", greeting = "Good morning" }: { name?: string; greeting?: string }) {
@@ -16,15 +17,18 @@ export default function Header({ name = "Ayo Bakare", greeting = "Good morning" 
         </h1>
       </div>
       <div className="flex items-center gap-3">
-        <button className="grid size-11 place-items-center rounded-2xl bg-white shadow-soft ring-1 ring-black/5 transition-transform active:scale-95">
+        <Link
+          to="/notifications"
+          className="relative grid size-11 place-items-center rounded-2xl bg-white shadow-soft ring-1 ring-black/5 transition-transform active:scale-95"
+        >
           <Bell className="size-5 text-ink" strokeWidth={2.2} />
-          <span className="absolute mt-[-22px] ml-5 size-2.5 rounded-full bg-coral ring-2 ring-white" />
-        </button>
-        <div className="size-12 overflow-hidden rounded-2xl bg-gradient-to-br from-peach to-coral ring-1 ring-black/5">
+          <span className="absolute right-2 top-2 size-2.5 rounded-full bg-coral ring-2 ring-white" />
+        </Link>
+        <Link to="/profile" className="size-12 overflow-hidden rounded-2xl bg-gradient-to-br from-peach to-coral ring-1 ring-black/5">
           <div className="grid h-full w-full place-items-center text-lg font-bold text-white">
             {name.charAt(0)}
           </div>
-        </div>
+        </Link>
       </div>
     </motion.header>
   );
