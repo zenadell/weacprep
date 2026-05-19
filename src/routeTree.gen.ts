@@ -10,14 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VaultRouteImport } from './routes/vault'
+import { Route as TutorRouteImport } from './routes/tutor'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PredictRouteImport } from './routes/predict'
+import { Route as PapersRouteImport } from './routes/papers'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as HistoryRouteImport } from './routes/history'
 import { Route as DuelRouteImport } from './routes/duel'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SubjectIdRouteImport } from './routes/subject.$id'
 
 const VaultRoute = VaultRouteImport.update({
   id: '/vault',
   path: '/vault',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorRoute = TutorRouteImport.update({
+  id: '/tutor',
+  path: '/tutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -30,6 +46,21 @@ const PredictRoute = PredictRouteImport.update({
   path: '/predict',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PapersRoute = PapersRouteImport.update({
+  id: '/papers',
+  path: '/papers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DuelRoute = DuelRouteImport.update({
   id: '/duel',
   path: '/duel',
@@ -40,43 +71,106 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubjectIdRoute = SubjectIdRouteImport.update({
+  id: '/subject/$id',
+  path: '/subject/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/duel': typeof DuelRoute
+  '/history': typeof HistoryRoute
+  '/notifications': typeof NotificationsRoute
+  '/papers': typeof PapersRoute
   '/predict': typeof PredictRoute
   '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
+  '/subject/$id': typeof SubjectIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/duel': typeof DuelRoute
+  '/history': typeof HistoryRoute
+  '/notifications': typeof NotificationsRoute
+  '/papers': typeof PapersRoute
   '/predict': typeof PredictRoute
   '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
+  '/subject/$id': typeof SubjectIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/duel': typeof DuelRoute
+  '/history': typeof HistoryRoute
+  '/notifications': typeof NotificationsRoute
+  '/papers': typeof PapersRoute
   '/predict': typeof PredictRoute
   '/profile': typeof ProfileRoute
+  '/settings': typeof SettingsRoute
+  '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
+  '/subject/$id': typeof SubjectIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/duel' | '/predict' | '/profile' | '/vault'
+  fullPaths:
+    | '/'
+    | '/duel'
+    | '/history'
+    | '/notifications'
+    | '/papers'
+    | '/predict'
+    | '/profile'
+    | '/settings'
+    | '/tutor'
+    | '/vault'
+    | '/subject/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/duel' | '/predict' | '/profile' | '/vault'
-  id: '__root__' | '/' | '/duel' | '/predict' | '/profile' | '/vault'
+  to:
+    | '/'
+    | '/duel'
+    | '/history'
+    | '/notifications'
+    | '/papers'
+    | '/predict'
+    | '/profile'
+    | '/settings'
+    | '/tutor'
+    | '/vault'
+    | '/subject/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/duel'
+    | '/history'
+    | '/notifications'
+    | '/papers'
+    | '/predict'
+    | '/profile'
+    | '/settings'
+    | '/tutor'
+    | '/vault'
+    | '/subject/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DuelRoute: typeof DuelRoute
+  HistoryRoute: typeof HistoryRoute
+  NotificationsRoute: typeof NotificationsRoute
+  PapersRoute: typeof PapersRoute
   PredictRoute: typeof PredictRoute
   ProfileRoute: typeof ProfileRoute
+  SettingsRoute: typeof SettingsRoute
+  TutorRoute: typeof TutorRoute
   VaultRoute: typeof VaultRoute
+  SubjectIdRoute: typeof SubjectIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -86,6 +180,20 @@ declare module '@tanstack/react-router' {
       path: '/vault'
       fullPath: '/vault'
       preLoaderRoute: typeof VaultRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutor': {
+      id: '/tutor'
+      path: '/tutor'
+      fullPath: '/tutor'
+      preLoaderRoute: typeof TutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -102,6 +210,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PredictRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/papers': {
+      id: '/papers'
+      path: '/papers'
+      fullPath: '/papers'
+      preLoaderRoute: typeof PapersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/duel': {
       id: '/duel'
       path: '/duel'
@@ -116,26 +245,29 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/subject/$id': {
+      id: '/subject/$id'
+      path: '/subject/$id'
+      fullPath: '/subject/$id'
+      preLoaderRoute: typeof SubjectIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DuelRoute: DuelRoute,
+  HistoryRoute: HistoryRoute,
+  NotificationsRoute: NotificationsRoute,
+  PapersRoute: PapersRoute,
   PredictRoute: PredictRoute,
   ProfileRoute: ProfileRoute,
+  SettingsRoute: SettingsRoute,
+  TutorRoute: TutorRoute,
   VaultRoute: VaultRoute,
+  SubjectIdRoute: SubjectIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
