@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { Sparkles, TrendingUp, AlertCircle } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import PageTransition from "@/components/PageTransition";
 
 export const Route = createFileRoute("/predict")({
   head: () => ({
@@ -24,6 +25,7 @@ const subjects = [
 function Predict() {
   return (
     <AppShell>
+      <PageTransition>
       <motion.header
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -118,6 +120,7 @@ function Predict() {
           </div>
         </motion.div>
       </section>
+      </PageTransition>
     </AppShell>
   );
 }
