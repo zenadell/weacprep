@@ -61,6 +61,7 @@ function DuelPage() {
 
   return (
     <AppShell>
+      <PageTransition>
       <div className="flex items-center justify-between px-6 pt-12 pb-4">
         <button
           onClick={() => navigate({ to: "/" })}
