@@ -237,6 +237,7 @@ function Side({ name, score, gradient, align = "left" }: { name: string; score: 
 
 function Result({ myScore, oppScore, onShare }: { myScore: number; oppScore: number; onShare: () => void }) {
   const won = myScore >= oppScore;
+  useEffect(() => { if (won) celebrate(); }, [won]);
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.92 }}
