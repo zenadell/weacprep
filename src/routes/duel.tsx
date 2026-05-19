@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Zap, Share2 } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import PageTransition from "@/components/PageTransition";
+import { celebrate } from "@/lib/confetti";
 import swords from "@/assets/swords.png";
 
 export const Route = createFileRoute("/duel")({
