@@ -128,8 +128,10 @@ function Home() {
           </Link>
         </motion.section>
 
+        <GameHub />
+
         {/* Subjects Bento */}
-        <section className="px-6">
+        <section className="px-6 pt-2">
           <motion.h3
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
