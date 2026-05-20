@@ -67,7 +67,6 @@ function Shop() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.04 * i }}
-                animate-x={denied === p.id ? "shake" : undefined}
                 className="relative overflow-hidden rounded-3xl bg-white p-4 shadow-soft ring-1 ring-black/5"
               >
                 <motion.div

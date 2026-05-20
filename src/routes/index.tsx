@@ -5,6 +5,7 @@ import AppShell from "@/components/AppShell";
 import Header from "@/components/Header";
 import SubjectCard from "@/components/SubjectCard";
 import PageTransition from "@/components/PageTransition";
+import GameHub from "@/components/GameHub";
 import heroRings from "@/assets/hero-rings.png";
 import trophy from "@/assets/trophy.png";
 import { subjectList } from "@/lib/subjects";
