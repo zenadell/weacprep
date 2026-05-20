@@ -9,6 +9,8 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { GameProvider } from "@/lib/game-store";
+import LevelUpOverlay from "@/components/LevelUpOverlay";
 
 function NotFoundComponent() {
   return (
@@ -116,7 +118,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <GameProvider>
+        <Outlet />
+        <LevelUpOverlay />
+      </GameProvider>
     </QueryClientProvider>
   );
 }

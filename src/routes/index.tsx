@@ -5,6 +5,7 @@ import AppShell from "@/components/AppShell";
 import Header from "@/components/Header";
 import SubjectCard from "@/components/SubjectCard";
 import PageTransition from "@/components/PageTransition";
+import GameHub from "@/components/GameHub";
 import heroRings from "@/assets/hero-rings.png";
 import trophy from "@/assets/trophy.png";
 import { subjectList } from "@/lib/subjects";
@@ -127,8 +128,10 @@ function Home() {
           </Link>
         </motion.section>
 
+        <GameHub />
+
         {/* Subjects Bento */}
-        <section className="px-6">
+        <section className="px-6 pt-2">
           <motion.h3
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}

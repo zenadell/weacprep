@@ -11,7 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VaultRouteImport } from './routes/vault'
 import { Route as TutorRouteImport } from './routes/tutor'
+import { Route as SpinRouteImport } from './routes/spin'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SeasonRouteImport } from './routes/season'
+import { Route as QuestsRouteImport } from './routes/quests'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PredictRouteImport } from './routes/predict'
 import { Route as PapersRouteImport } from './routes/papers'
@@ -31,9 +35,29 @@ const TutorRoute = TutorRouteImport.update({
   path: '/tutor',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SpinRoute = SpinRouteImport.update({
+  id: '/spin',
+  path: '/spin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeasonRoute = SeasonRouteImport.update({
+  id: '/season',
+  path: '/season',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestsRoute = QuestsRouteImport.update({
+  id: '/quests',
+  path: '/quests',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfileRoute = ProfileRouteImport.update({
@@ -85,7 +109,11 @@ export interface FileRoutesByFullPath {
   '/papers': typeof PapersRoute
   '/predict': typeof PredictRoute
   '/profile': typeof ProfileRoute
+  '/quests': typeof QuestsRoute
+  '/season': typeof SeasonRoute
   '/settings': typeof SettingsRoute
+  '/shop': typeof ShopRoute
+  '/spin': typeof SpinRoute
   '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
   '/subject/$id': typeof SubjectIdRoute
@@ -98,7 +126,11 @@ export interface FileRoutesByTo {
   '/papers': typeof PapersRoute
   '/predict': typeof PredictRoute
   '/profile': typeof ProfileRoute
+  '/quests': typeof QuestsRoute
+  '/season': typeof SeasonRoute
   '/settings': typeof SettingsRoute
+  '/shop': typeof ShopRoute
+  '/spin': typeof SpinRoute
   '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
   '/subject/$id': typeof SubjectIdRoute
@@ -112,7 +144,11 @@ export interface FileRoutesById {
   '/papers': typeof PapersRoute
   '/predict': typeof PredictRoute
   '/profile': typeof ProfileRoute
+  '/quests': typeof QuestsRoute
+  '/season': typeof SeasonRoute
   '/settings': typeof SettingsRoute
+  '/shop': typeof ShopRoute
+  '/spin': typeof SpinRoute
   '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
   '/subject/$id': typeof SubjectIdRoute
@@ -127,7 +163,11 @@ export interface FileRouteTypes {
     | '/papers'
     | '/predict'
     | '/profile'
+    | '/quests'
+    | '/season'
     | '/settings'
+    | '/shop'
+    | '/spin'
     | '/tutor'
     | '/vault'
     | '/subject/$id'
@@ -140,7 +180,11 @@ export interface FileRouteTypes {
     | '/papers'
     | '/predict'
     | '/profile'
+    | '/quests'
+    | '/season'
     | '/settings'
+    | '/shop'
+    | '/spin'
     | '/tutor'
     | '/vault'
     | '/subject/$id'
@@ -153,7 +197,11 @@ export interface FileRouteTypes {
     | '/papers'
     | '/predict'
     | '/profile'
+    | '/quests'
+    | '/season'
     | '/settings'
+    | '/shop'
+    | '/spin'
     | '/tutor'
     | '/vault'
     | '/subject/$id'
@@ -167,7 +215,11 @@ export interface RootRouteChildren {
   PapersRoute: typeof PapersRoute
   PredictRoute: typeof PredictRoute
   ProfileRoute: typeof ProfileRoute
+  QuestsRoute: typeof QuestsRoute
+  SeasonRoute: typeof SeasonRoute
   SettingsRoute: typeof SettingsRoute
+  ShopRoute: typeof ShopRoute
+  SpinRoute: typeof SpinRoute
   TutorRoute: typeof TutorRoute
   VaultRoute: typeof VaultRoute
   SubjectIdRoute: typeof SubjectIdRoute
@@ -189,11 +241,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TutorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/spin': {
+      id: '/spin'
+      path: '/spin'
+      fullPath: '/spin'
+      preLoaderRoute: typeof SpinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/season': {
+      id: '/season'
+      path: '/season'
+      fullPath: '/season'
+      preLoaderRoute: typeof SeasonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quests': {
+      id: '/quests'
+      path: '/quests'
+      fullPath: '/quests'
+      preLoaderRoute: typeof QuestsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profile': {
@@ -263,7 +343,11 @@ const rootRouteChildren: RootRouteChildren = {
   PapersRoute: PapersRoute,
   PredictRoute: PredictRoute,
   ProfileRoute: ProfileRoute,
+  QuestsRoute: QuestsRoute,
+  SeasonRoute: SeasonRoute,
   SettingsRoute: SettingsRoute,
+  ShopRoute: ShopRoute,
+  SpinRoute: SpinRoute,
   TutorRoute: TutorRoute,
   VaultRoute: VaultRoute,
   SubjectIdRoute: SubjectIdRoute,
