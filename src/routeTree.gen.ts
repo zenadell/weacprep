@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VaultRouteImport } from './routes/vault'
 import { Route as TutorRouteImport } from './routes/tutor'
+import { Route as TournamentRouteImport } from './routes/tournament'
+import { Route as SquadRouteImport } from './routes/squad'
 import { Route as SpinRouteImport } from './routes/spin'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -33,6 +35,16 @@ const VaultRoute = VaultRouteImport.update({
 const TutorRoute = TutorRouteImport.update({
   id: '/tutor',
   path: '/tutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TournamentRoute = TournamentRouteImport.update({
+  id: '/tournament',
+  path: '/tournament',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SquadRoute = SquadRouteImport.update({
+  id: '/squad',
+  path: '/squad',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpinRoute = SpinRouteImport.update({
@@ -114,6 +126,8 @@ export interface FileRoutesByFullPath {
   '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
   '/spin': typeof SpinRoute
+  '/squad': typeof SquadRoute
+  '/tournament': typeof TournamentRoute
   '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
   '/subject/$id': typeof SubjectIdRoute
@@ -131,6 +145,8 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
   '/spin': typeof SpinRoute
+  '/squad': typeof SquadRoute
+  '/tournament': typeof TournamentRoute
   '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
   '/subject/$id': typeof SubjectIdRoute
@@ -149,6 +165,8 @@ export interface FileRoutesById {
   '/settings': typeof SettingsRoute
   '/shop': typeof ShopRoute
   '/spin': typeof SpinRoute
+  '/squad': typeof SquadRoute
+  '/tournament': typeof TournamentRoute
   '/tutor': typeof TutorRoute
   '/vault': typeof VaultRoute
   '/subject/$id': typeof SubjectIdRoute
@@ -168,6 +186,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shop'
     | '/spin'
+    | '/squad'
+    | '/tournament'
     | '/tutor'
     | '/vault'
     | '/subject/$id'
@@ -185,6 +205,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shop'
     | '/spin'
+    | '/squad'
+    | '/tournament'
     | '/tutor'
     | '/vault'
     | '/subject/$id'
@@ -202,6 +224,8 @@ export interface FileRouteTypes {
     | '/settings'
     | '/shop'
     | '/spin'
+    | '/squad'
+    | '/tournament'
     | '/tutor'
     | '/vault'
     | '/subject/$id'
@@ -220,6 +244,8 @@ export interface RootRouteChildren {
   SettingsRoute: typeof SettingsRoute
   ShopRoute: typeof ShopRoute
   SpinRoute: typeof SpinRoute
+  SquadRoute: typeof SquadRoute
+  TournamentRoute: typeof TournamentRoute
   TutorRoute: typeof TutorRoute
   VaultRoute: typeof VaultRoute
   SubjectIdRoute: typeof SubjectIdRoute
@@ -239,6 +265,20 @@ declare module '@tanstack/react-router' {
       path: '/tutor'
       fullPath: '/tutor'
       preLoaderRoute: typeof TutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tournament': {
+      id: '/tournament'
+      path: '/tournament'
+      fullPath: '/tournament'
+      preLoaderRoute: typeof TournamentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/squad': {
+      id: '/squad'
+      path: '/squad'
+      fullPath: '/squad'
+      preLoaderRoute: typeof SquadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spin': {
@@ -348,6 +388,8 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsRoute: SettingsRoute,
   ShopRoute: ShopRoute,
   SpinRoute: SpinRoute,
+  SquadRoute: SquadRoute,
+  TournamentRoute: TournamentRoute,
   TutorRoute: TutorRoute,
   VaultRoute: VaultRoute,
   SubjectIdRoute: SubjectIdRoute,
