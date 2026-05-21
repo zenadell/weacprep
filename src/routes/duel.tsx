@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Zap, Share2 } from "lucide-react";
+import { ArrowLeft, Share2 } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import PageTransition from "@/components/PageTransition";
+import RoastCard from "@/components/RoastCard";
 import { celebrate } from "@/lib/confetti";
 import swords from "@/assets/swords.png";
 
