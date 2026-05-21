@@ -241,41 +241,36 @@ function Result({ myScore, oppScore, onShare }: { myScore: number; oppScore: num
   useEffect(() => { if (won) celebrate(); }, [won]);
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.92 }}
+      initial={{ opacity: 0, scale: 0.94 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ type: "spring", stiffness: 280, damping: 22 }}
-      className="px-6 pt-8 text-center"
+      className="px-6 pt-4 pb-8"
     >
-      <div className={`relative mx-auto grid size-44 place-items-center rounded-full ${won ? "gradient-mint" : "gradient-rose"} shadow-pop`}>
-        <motion.img
-          src={swords}
-          alt=""
-          className="size-24 drop-shadow-xl"
-          animate={{ rotate: [0, 10, -10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
+      <div className="mb-5 text-center">
+        <h2 className="text-3xl font-semibold">{won ? "Victory!" : "So close."}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {won ? "+24 XP · Streak extended" : "Try again — your streak is safe"}
+        </p>
       </div>
-      <h2 className="mt-8 text-3xl font-semibold">{won ? "Victory!" : "So close."}</h2>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {won ? "+24 XP · Streak extended" : "Try again — your streak is safe"}
-      </p>
 
-      <div className="mt-8 grid grid-cols-2 gap-4">
-        <div className="rounded-3xl bg-white p-5 text-left shadow-soft ring-1 ring-black/5">
-          <p className="text-xs text-muted-foreground">You</p>
-          <p className="text-3xl font-bold text-ink">{myScore}</p>
-        </div>
-        <div className="rounded-3xl bg-white p-5 text-left shadow-soft ring-1 ring-black/5">
-          <p className="text-xs text-muted-foreground">Chad_12X</p>
-          <p className="text-3xl font-bold text-ink">{oppScore}</p>
-        </div>
-      </div>
+      <RoastCard
+        data={{
+          winnerName: won ? "Ayo" : "Chad_12X",
+          loserName: won ? "Chad_12X" : "Ayo",
+          winnerScore: Math.max(myScore, oppScore),
+          loserScore: Math.min(myScore, oppScore),
+          subject: "Biology",
+          xpGained: won ? 24 : 8,
+          combo: won ? 5 : undefined,
+        }}
+        onShare={onShare}
+      />
 
       <button
         onClick={onShare}
-        className="mt-8 inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-ink text-base font-semibold text-white shadow-pop active:scale-[0.98]"
+        className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-white text-sm font-semibold text-ink shadow-soft ring-1 ring-black/5 active:scale-[0.98]"
       >
-        <Zap className="size-5" /> Share replay
+        <Share2 className="size-4" /> Back home
       </button>
     </motion.div>
   );
