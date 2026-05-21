@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { Gift, ListChecks, ShoppingBag, Trophy } from "lucide-react";
+import { Gift, ListChecks, ShoppingBag, Trophy, Crown, Users } from "lucide-react";
 import { useGame } from "@/lib/game-store";
 
 export default function GameHub() {
