@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
-import { Gift, ListChecks, ShoppingBag, Trophy } from "lucide-react";
+import { Gift, ListChecks, ShoppingBag, Trophy, Crown, Users } from "lucide-react";
 import { useGame } from "@/lib/game-store";
 
 export default function GameHub() {
@@ -10,6 +10,24 @@ export default function GameHub() {
   const ownedPowerups = powerups.reduce((a, p) => a + p.owned, 0);
 
   const items = [
+    {
+      to: "/tournament" as const,
+      label: "7PM Throne",
+      sub: "Nightly bracket · 12.5k pool",
+      icon: Crown,
+      gradient: "gradient-lilac",
+      badge: "LIVE",
+      dark: false,
+    },
+    {
+      to: "/squad" as const,
+      label: "Squad Battle",
+      sub: "3v3 with your friends",
+      icon: Users,
+      gradient: "gradient-rose",
+      badge: "NEW",
+      dark: false,
+    },
     {
       to: "/spin" as const,
       label: "Daily Spin",
