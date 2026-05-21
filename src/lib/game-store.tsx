@@ -90,23 +90,25 @@ const GameContext = createContext<Ctx | null>(null);
 const KEY = "brainduel.game.v1";
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<GameState>(() => {
-    if (typeof window === "undefined") return defaultState;
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (!raw) return defaultState;
-      return { ...defaultState, ...JSON.parse(raw) };
-    } catch {
-      return defaultState;
-    }
-  });
+  // Start with defaultState on both server + client to avoid hydration mismatch.
+  const [state, setState] = useState<GameState>(defaultState);
+  const [hydrated, setHydrated] = useState(false);
 
   const ref = useRef(state);
   ref.current = state;
 
   useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) setState((s) => ({ ...s, ...JSON.parse(raw) }));
+    } catch {}
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
-  }, [state]);
+  }, [state, hydrated]);
 
   const api = useMemo<Ctx>(() => ({
     ...state,
