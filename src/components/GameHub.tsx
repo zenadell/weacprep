@@ -11,6 +11,24 @@ export default function GameHub() {
 
   const items = [
     {
+      to: "/tournament" as const,
+      label: "7PM Throne",
+      sub: "Nightly bracket · 12.5k pool",
+      icon: Crown,
+      gradient: "gradient-lilac",
+      badge: "LIVE",
+      dark: false,
+    },
+    {
+      to: "/squad" as const,
+      label: "Squad Battle",
+      sub: "3v3 with your friends",
+      icon: Users,
+      gradient: "gradient-rose",
+      badge: "NEW",
+      dark: false,
+    },
+    {
       to: "/spin" as const,
       label: "Daily Spin",
       sub: spinReady ? "Free reward · tap to spin" : "Come back tomorrow",
